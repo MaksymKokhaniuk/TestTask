@@ -1,0 +1,14 @@
+//
+//  Category.swift
+//  TestTask
+//
+//  Created by MaxK on 11.09.2025.
+//
+
+import Foundation
+
+struct Category: Codable {
+    let id: Int
+    let name: String
+    let image: Media
+}
