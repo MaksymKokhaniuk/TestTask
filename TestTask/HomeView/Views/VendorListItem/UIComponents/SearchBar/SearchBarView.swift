@@ -18,13 +18,13 @@ struct SearchBarView: View {
         }
         .padding()
         .background {
-            RoundedRectangle(cornerRadius: 16)
+            RoundedRectangle(cornerRadius: HomeViewLayoutConstants.defaultCornerRadius)
                 .fill(Color.white)
                 .shadow(
-                    color: Color.black.opacity(0.05),
-                    radius: 14,
+                    color: Color.black.opacity(HomeViewLayoutConstants.SearchBarConstants.searchBarShadowOpacity),
+                    radius: HomeViewLayoutConstants.defaultShadowRadius,
                     x: 0,
-                    y: 6
+                    y: HomeViewLayoutConstants.defaultShadowYOffset
                 )
         }
     }

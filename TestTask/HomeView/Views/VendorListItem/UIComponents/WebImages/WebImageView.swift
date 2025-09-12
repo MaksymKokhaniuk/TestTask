@@ -18,14 +18,14 @@ struct WebImageView: View {
                 ProgressView()
                     .frame(height: height)
                     .frame(maxWidth: .infinity)
-                    .background(Color.gray.opacity(0.2))
-                    .clipShape(RoundedRectangle(cornerRadius: 16))
+                    .background(Color.gray.opacity(HomeViewLayoutConstants.WebImageConstants.webImagePlaceholderOpacity))
+                    .clipShape(RoundedRectangle(cornerRadius: HomeViewLayoutConstants.defaultCornerRadius))
             case .success(let loadedImage):
                 loadedImage
                     .resizable()
                     .scaledToFill()
                     .frame(height: height)
-                    .clipShape(RoundedRectangle(cornerRadius: 16))
+                    .clipShape(RoundedRectangle(cornerRadius: HomeViewLayoutConstants.defaultCornerRadius))
             case .failure(_):
                 Image(systemName: "photo")
                     .resizable()
@@ -33,7 +33,7 @@ struct WebImageView: View {
                     .frame(height: height)
                     .frame(maxWidth: .infinity)
                     .foregroundColor(.gray)
-                    .clipShape(RoundedRectangle(cornerRadius: 16))
+                    .clipShape(RoundedRectangle(cornerRadius: HomeViewLayoutConstants.defaultCornerRadius))
             @unknown default:
                 EmptyView()
             }

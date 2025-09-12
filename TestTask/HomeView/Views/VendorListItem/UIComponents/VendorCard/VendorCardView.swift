@@ -14,7 +14,7 @@ struct VendorCardView: View {
     let onSaveButtonTap: () -> ()
 
     var body: some View {
-        WebImageView(url: image, height: 170)
+        WebImageView(url: image, height: HomeViewLayoutConstants.VendorCardConstants.vendorCardHeight)
             .overlay(alignment: .bottom) {
                 LinearGradient(
                     gradient: Gradient(colors: [
@@ -24,15 +24,15 @@ struct VendorCardView: View {
                     startPoint: .top,
                     endPoint: .bottom
                 )
-                .clipShape(RoundedRectangle(cornerRadius: 16))
+                .clipShape(RoundedRectangle(cornerRadius: HomeViewLayoutConstants.defaultCornerRadius))
             }
             .overlay(alignment: .topTrailing) {
                 favoriteButton
-                    .padding(12)
+                    .padding(HomeViewLayoutConstants.VendorCardConstants.favoriteButtonPadding)
             }
             .overlay(alignment: .bottomLeading) {
                 placeNameBadge
-                    .padding(8)
+                    .padding(HomeViewLayoutConstants.defaultPadding)
             }
     }
     
@@ -44,7 +44,8 @@ struct VendorCardView: View {
         } label: {
             Image(isFavorite ? "save_inactive" : "save_active")
                 .resizable()
-                .frame(width: 36, height: 36)
+                .frame(width: HomeViewLayoutConstants.VendorCardConstants.favoriteButtonSide,
+                       height: HomeViewLayoutConstants.VendorCardConstants.favoriteButtonSide)
         }
     }
     
@@ -52,8 +53,8 @@ struct VendorCardView: View {
         Text(areaServed)
             .font(.caption)
             .foregroundStyle(.grayPrimary)
-            .padding(.vertical, 4)
-            .padding(.horizontal, 8)
+            .padding(.vertical, HomeViewLayoutConstants.VendorCardConstants.placeNamePaddingVertical)
+            .padding(.horizontal, HomeViewLayoutConstants.VendorCardConstants.placeNamePaddingHorizontal)
             .background(
                 Capsule().fill(Color.white.opacity(0.9))
             )

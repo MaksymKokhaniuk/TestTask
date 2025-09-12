@@ -11,7 +11,7 @@ struct VendorDetailsView: View {
     let vendor: Vendor
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: HomeViewLayoutConstants.VendorDetailsConstants.vendorDetailsSpacing) {
             Text(vendor.companyName)
                 .font(.headline)
                 .fontWeight(.bold)
@@ -19,10 +19,13 @@ struct VendorDetailsView: View {
             HStack {
                 ForEach(vendor.categories) { category in
                     HStack {
-                        SVGWebImageView(url: category.image.mediaUrl, imageWidth: 22, imageHeight: 22)
+                        SVGWebImageView(url: category.image.mediaUrl,
+                                        imageWidth: HomeViewLayoutConstants.VendorDetailsConstants.categoryIconSide,
+                                        imageHeight: HomeViewLayoutConstants.VendorDetailsConstants.categoryIconSide)
                         
                         Text(category.name)
-                            .font(.system(size: 14, weight: .regular))
+                            .font(.system(size: HomeViewLayoutConstants.VendorDetailsConstants.categoryFontSize,
+                                          weight: .regular))
                             .foregroundStyle(.grayPrimary)
                     }
                 }
@@ -30,7 +33,8 @@ struct VendorDetailsView: View {
             
             if !vendor.tags.isEmpty {
                 Text(vendor.tags.map { "• \($0.name)" }.joined(separator: " "))
-                    .font(.system(size: 14, weight: .regular))
+                    .font(.system(size: HomeViewLayoutConstants.VendorDetailsConstants.categoryFontSize,
+                                  weight: .regular))
                     .foregroundStyle(.graySecondary)
             }
         }

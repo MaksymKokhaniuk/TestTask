@@ -11,7 +11,7 @@ struct VendorListItemView: View {
     @State var viewModel: VendorItemViewModel
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: HomeViewLayoutConstants.VendorListItemConstants.vendorListItemSpacing) {
             VendorCardView(
                 image: viewModel.state.item.coverPhoto.mediaUrl,
                 areaServed: viewModel.state.item.areaServed,
@@ -28,7 +28,7 @@ struct VendorListItemView: View {
 }
 
 #Preview {
-    VendorListItemView(
+    VфendorListItemView(
         viewModel: VendorItemViewModel(
             item: Vendor(
                 id: 99,
