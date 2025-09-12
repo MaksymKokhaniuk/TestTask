@@ -10,15 +10,11 @@ import SwiftUI
 struct VendorCardView: View {
     let image: String
     let areaServed: String
+    let isFavorite: Bool
     let onSaveButtonTap: () -> ()
 
     var body: some View {
-        
-        Image(image)
-            .resizable()
-            .scaledToFill()
-            .frame(height: 170)
-            .clipShape(RoundedRectangle(cornerRadius: 16))
+        WebImageView(url: image, height: 170)
             .overlay(alignment: .bottom) {
                 LinearGradient(
                     gradient: Gradient(colors: [
@@ -31,7 +27,7 @@ struct VendorCardView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 16))
             }
             .overlay(alignment: .topTrailing) {
-                saveButton
+                favoriteButton
                     .padding(12)
             }
             .overlay(alignment: .bottomLeading) {
@@ -40,13 +36,13 @@ struct VendorCardView: View {
             }
     }
     
-    private var saveButton: some View {
+    private var favoriteButton: some View {
         Button {
             withAnimation(.spring) {
                 onSaveButtonTap()
             }
         } label: {
-            Image("save_inactive")
+            Image(isFavorite ? "save_inactive" : "save_active")
                 .resizable()
                 .frame(width: 36, height: 36)
         }
@@ -64,6 +60,10 @@ struct VendorCardView: View {
     }
 }
 
-#Preview {
-    VendorCardView(image: "test", areaServed: "City of London", onSaveButtonTap: { print("save button tapped") })
+#Preview("is favorite") {
+    VendorCardView(image: "test", areaServed: "City of London", isFavorite: true, onSaveButtonTap: { print("save button tapped") })
+}
+
+#Preview("is not favorite") {
+    VendorCardView(image: "test", areaServed: "City of London", isFavorite: false, onSaveButtonTap: { print("save button tapped") })
 }

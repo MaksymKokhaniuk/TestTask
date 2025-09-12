@@ -6,12 +6,20 @@
 //
 
 import SwiftUI
+import SDWebImageSVGCoder
 
 @main
 struct TestTaskApp: App {
+    @State var vendorListViewModel = VendorListViewModel()
+    
+    init() {
+        let SVGCoder = SDImageSVGCoder.shared
+        SDImageCodersManager.shared.addCoder(SVGCoder)
+    }
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            VendorListView(viewModel: vendorListViewModel)
         }
     }
 }
