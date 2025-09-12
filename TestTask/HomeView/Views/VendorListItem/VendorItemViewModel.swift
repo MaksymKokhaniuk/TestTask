@@ -11,6 +11,7 @@ import Foundation
 @MainActor
 class VendorItemViewModel {
     
+    // MARK: - State
     struct State {
         var item: Vendor
         var isFavorite: Bool
@@ -18,13 +19,12 @@ class VendorItemViewModel {
     
     private(set) var state: State
     
-    var item: Vendor { state.item }
-    var isFavorite: Bool { state.isFavorite }
-    
+    // MARK: - Init
     init(item: Vendor) {
         self.state = State(item: item, isFavorite: item.favorited)
     }
     
+    /// Toggle favorite status of the vendor
     func toggleFavorite() {
         var newState = state
         newState.isFavorite.toggle()

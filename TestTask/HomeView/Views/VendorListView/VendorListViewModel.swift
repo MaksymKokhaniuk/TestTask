@@ -12,17 +12,20 @@ import Combine
 @MainActor
 class VendorListViewModel {
     
+    // MARK: - State
     struct State {
         var vendors: [Vendor] = []
         var filteredVendors: [Vendor] = []
     }
     
+    // MARK: - Properties
     @Published @ObservationIgnored var searchText: String = ""
     
     private(set) var state: State
     private let service: VendorServiceProtocol
     private var cancellables: Set<AnyCancellable> = []
     
+    // MARK: - Init
     init(service: VendorServiceProtocol = MockVendorService()) {
         self.service = service
         self.state = State()
@@ -35,10 +38,12 @@ class VendorListViewModel {
         state.vendors = loaded
     }
     
+    /// Create item view model for a vendor
     func getItemViewModel(for vendor: Vendor) -> VendorItemViewModel {
         VendorItemViewModel(item: vendor)
     }
     
+    /// Update search text
     func onSearchTextChanged(_ text: String) {
         self.searchText = text
     }

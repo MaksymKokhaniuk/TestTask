@@ -8,14 +8,21 @@
 import SwiftUI
 
 struct VendorDetailsView: View {
+    
+    // MARK: - Properties
     let vendor: Vendor
     
+    // MARK: - Body
     var body: some View {
         VStack(alignment: .leading, spacing: HomeViewLayoutConstants.VendorDetailsConstants.vendorDetailsSpacing) {
+            
+            // Vendor company name
             Text(vendor.companyName)
                 .font(.headline)
                 .fontWeight(.bold)
                 .foregroundStyle(.grayPrimary)
+            
+            // Vendor categories with icons
             HStack {
                 ForEach(vendor.categories) { category in
                     HStack {
@@ -31,6 +38,7 @@ struct VendorDetailsView: View {
                 }
             }
             
+            // Vendor tags
             if !vendor.tags.isEmpty {
                 Text(vendor.tags.map { "• \($0.name)" }.joined(separator: " "))
                     .font(.system(size: HomeViewLayoutConstants.VendorDetailsConstants.categoryFontSize,

@@ -8,10 +8,14 @@
 import SwiftUI
 
 struct VendorListItemView: View {
+    
+    // MARK: - Properties
     @State var viewModel: VendorItemViewModel
     
+    // MARK: - Body
     var body: some View {
         VStack(alignment: .leading, spacing: HomeViewLayoutConstants.VendorListItemConstants.vendorListItemSpacing) {
+            // Vendor image card with favorite button
             VendorCardView(
                 image: viewModel.state.item.coverPhoto.mediaUrl,
                 areaServed: viewModel.state.item.areaServed,
@@ -21,6 +25,7 @@ struct VendorListItemView: View {
                 print("Favorite toggled: \(viewModel.state.isFavorite)")
             }
             
+            // Vendor details: name, categories, tags
             VendorDetailsView(vendor: viewModel.state.item)
         }
         .padding()
@@ -28,7 +33,7 @@ struct VendorListItemView: View {
 }
 
 #Preview {
-    VфendorListItemView(
+    VendorListItemView(
         viewModel: VendorItemViewModel(
             item: Vendor(
                 id: 99,

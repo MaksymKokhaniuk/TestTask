@@ -9,10 +9,13 @@ import SwiftUI
 import SDWebImageSwiftUI
 
 struct SVGWebImageView: View {
+    
+    // MARK: - Properties
     let url: String
     let imageWidth: CGFloat
     let imageHeight: CGFloat
     
+    // MARK: - Body
     var body: some View {
         WebImage(url: URL(string: url))
             .resizable()

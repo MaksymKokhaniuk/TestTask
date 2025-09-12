@@ -11,6 +11,7 @@ protocol VendorServiceProtocol {
     func fetchVendors() -> [Vendor]
 }
 
+// Mock implementation for local JSON file
 final class MockVendorService: VendorServiceProtocol {
     func fetchVendors() -> [Vendor] {
         guard let url = Bundle.main.url(forResource: "vendors", withExtension: "json") else {
@@ -19,6 +20,7 @@ final class MockVendorService: VendorServiceProtocol {
         }
         
         do {
+            // Decode JSON into VendorResponse model
             let data = try Data(contentsOf: url)
             let decoder = JSONDecoder()
             let response = try decoder.decode(VendorResponse.self, from: data)

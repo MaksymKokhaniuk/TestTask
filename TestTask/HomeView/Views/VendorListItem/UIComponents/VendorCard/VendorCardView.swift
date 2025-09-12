@@ -8,11 +8,14 @@
 import SwiftUI
 
 struct VendorCardView: View {
+    
+    // MARK: - Properties
     let image: String
     let areaServed: String
     let isFavorite: Bool
     let onSaveButtonTap: () -> ()
 
+    // MARK: - Body
     var body: some View {
         WebImageView(url: image, height: HomeViewLayoutConstants.VendorCardConstants.vendorCardHeight)
             .overlay(alignment: .bottom) {
@@ -36,6 +39,7 @@ struct VendorCardView: View {
             }
     }
     
+    // MARK: - Subviews
     private var favoriteButton: some View {
         Button {
             withAnimation(.spring) {
